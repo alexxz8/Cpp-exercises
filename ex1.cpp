@@ -15,7 +15,7 @@ int main() {
         std::cout << "Empieza por mayuscula" << std::endl;
     }
 
-    else{
+    else {
         std::cout << "Empieza por minuscula" << std::endl;
     }
 
