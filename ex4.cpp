@@ -9,7 +9,7 @@ int main() {
     std::cout << "Introduce una frase: ";
     std::getline(std::cin, frase);
 
-    int contador = 0; // cuenta el numero de espacios
+    int contador = 0; // cuenta el numero de palabras
     bool palabra = false;
     
     for (int i = 0; i < frase.length(); i++) {

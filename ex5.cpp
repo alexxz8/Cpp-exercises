@@ -9,11 +9,11 @@ int main() {
     std::cout << "Introduce una frase: ";
     std::getline(std::cin, frase);
 
-    int contador = 1; // cuenta el numero de letras
+    int contador = 0; // cuenta el numero de letras
 
     for (int i = 0; i < frase.length(); i++) {
 
-        if (frase[i] != ' ' && frase[i + 1] != ' ' && frase[i +1] != '\0') {
+        if (frase[i] != ' ' && frase[i] != '\0') {
             contador++;
             
         }
