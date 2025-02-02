@@ -13,7 +13,7 @@ int main() {
         std::cout << "Es una letra" << std::endl;
     }
 
-    else if (caracter >= 48 && caracter <= 57){
+    else if (caracter >= 48 && caracter <= 57) {
         std::cout << "Es un numero" << std::endl;
     }
 
