@@ -11,7 +11,7 @@ int main() {
     std::cin >> palabra;
 
 
-    if(palabra[0] >= 65 && palabra[0] <= 90) {
+    if (palabra[0] >= 65 && palabra[0] <= 90) {
         std::cout << "Empieza por mayuscula" << std::endl;
     }
 
