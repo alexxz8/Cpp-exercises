@@ -2,13 +2,15 @@
 
 int main() {
 
+	const int max_filas = 10;
+	const int max_columnas = 10; 
 
-	char tablero_jugador_1[10][10] = {};
+	char tablero_jugador_1[max_filas][max_columnas] = {};
 
 	std::cout << "Tablero Jugador 1" << std::endl;
 
-	for (int i = 0; i < 10; i++) {						// printeo inicial Tablero 1 | i --> recorre las filas, j --> recorre las columnas
-		for (int j = 0; j < 10; j++) {
+	for (int i = 0; i < max_filas; i++) {						// printeo inicial Tablero 1 | i --> recorre las filas, j --> recorre las columnas
+		for (int j = 0; j < max_columnas; j++) {
 			tablero_jugador_1[i][j] = '~'; // asignamos el char '~' a cada posicion del array 10 x 10
 			std::cout << " " << tablero_jugador_1[i][j]; // printeamos un espacio antes de cada '~'
 		}
@@ -19,12 +21,12 @@ int main() {
 	std::cout << std::endl;
 
 
-	char tablero_jugador_2[10][10] = {};
+	char tablero_jugador_2[max_filas][max_columnas] = {};
 
 	std::cout << "Tablero Jugador 2" << std::endl;
 
-	for (int i = 0; i < 10; i++) {						// printeo inicial Tablero 2 | i --> recorre las filas, j --> recorre las columnas
-		for (int j = 0; j < 10; j++) {
+	for (int i = 0; i < max_filas; i++) {						// printeo inicial Tablero 2 | i --> recorre las filas, j --> recorre las columnas
+		for (int j = 0; j < max_columnas; j++) {
 			tablero_jugador_2[i][j] = '~'; // asignamos el char '~' a cada posicion del array 10 x 10
 			std::cout << " " << tablero_jugador_2[i][j]; // printeamos un espacio antes de cada '~'
 		}
@@ -32,6 +34,7 @@ int main() {
 		std::cout << std::endl;
 	}
 
+	std::cout << std::endl;
 
 	// Proceso de colocacion de los barcos:
 	
@@ -62,8 +65,8 @@ int main() {
 			if (direccion == 0) { // asignamos la posicion aleatoria al barco dentro de los limites del tablero --> en el caso de direccion == 0 (derecha) disponemos de todas las filas para colocar el barco. 
 								//  Sin embargo, hay que vigilar de no salirse del tablero capando las posiciones en las que el barco se saldria.
 			
-				fila = rand() %10; // randomiza un valor entre 0-9 para la fila
-				columna = rand() %(10 - num_barco + 1); // randomiza un valor entre 0-9 para la columna descartando las posiciones que hacen que el barco se salga de los limites
+				fila = rand() %max_filas; // randomiza un valor entre 0-9 para la fila
+				columna = rand() %(max_columnas - num_barco + 1); // randomiza un valor entre 0-9 para la columna descartando las posiciones que hacen que el barco se salga de los limites
 
 				for (int i = 0; i < num_barco && valida_posicion; i++) { // revisa las celdas consecutivas a la colocacion del barco y verifica que no esten ocupadas
 				
@@ -79,8 +82,8 @@ int main() {
 			}
 		
 			else { // si direccion es == 1 (hacia abajo)
-				columna = rand() %10; // randomiza un valor entre 0-9 para la columna
-				fila = rand() %(10 - num_barco + 1); // randomiza un valor entre 0-9 para la fila descartando las posiciones que hacen que el barco se salga de los limites
+				columna = rand() %max_columnas; // randomiza un valor entre 0-9 para la columna
+				fila = rand() %(max_filas - num_barco + 1); // randomiza un valor entre 0-9 para la fila descartando las posiciones que hacen que el barco se salga de los limites
 
 				for (int i = 0; i < num_barco && valida_posicion; i++) {
 				
@@ -116,8 +119,8 @@ int main() {
 			if (direccion == 0) { // asignamos la posicion aleatoria al barco dentro de los limites del tablero --> en el caso de direccion == 0 (derecha) disponemos de todas las filas para colocar el barco. 
 								//  Sin embargo, hay que vigilar de no salirse del tablero capando las posiciones en las que el barco se saldria.
 			
-				fila = rand() %10; // randomiza un valor entre 0-9 para la fila
-				columna = rand() %(10 - num_barco + 1); //  randomiza un valor entre 0-9 para la columna descartando las posiciones que hacen que el barco se salga de los limites
+				fila = rand() %max_filas; // randomiza un valor entre 0-9 para la fila
+				columna = rand() %(max_columnas - num_barco + 1); //  randomiza un valor entre 0-9 para la columna descartando las posiciones que hacen que el barco se salga de los limites
 
 				for (int i = 0; i < num_barco && valida_posicion; i++) { // revisa las celdas consecutivas a la colocacion del barco y verifica que no esten ocupadas
 				
@@ -133,8 +136,8 @@ int main() {
 			}
 		
 			else { // si direccion es == 1 (hacia abajo)
-				columna = rand() %10; // randomiza un valor entre 0-9 para la columna
-				fila = rand() %(10 - num_barco + 1); // randomiza un valor entre 0-9 para la fila descartando las posiciones que hacen que el barco se salga de los limites
+				columna = rand() %max_columnas; // randomiza un valor entre 0-9 para la columna
+				fila = rand() %(max_filas - num_barco + 1); // randomiza un valor entre 0-9 para la fila descartando las posiciones que hacen que el barco se salga de los limites
 
 				for (int i = 0; i < num_barco && valida_posicion; i++) {
 				
@@ -152,31 +155,7 @@ int main() {
 
 	}
 
-	////////////////////////////////////////////////////////////////////////////////// Previsualizacion Primer Turno
-
-	std::cout << "Tablero Jugador 1" << std::endl;
-
-	for (int i = 0; i < 10; i++) {	// printeamos el tablero 1 con los barcos colocados
-		for (int j = 0; j < 10; j++) {
-			std::cout << " " << tablero_jugador_1[i][j];
-		}
-		
-		std::cout << std::endl;
-	}
-
-	std::cout << std::endl;
-
-	std::cout << "Tablero Jugador 2" << std::endl;
-
-	for (int i = 0; i < 10; i++) { // printeamos el tablero 2 con los barcos asignados
-		for (int j = 0; j < 10; j++) {
-			std::cout << " " << tablero_jugador_2[i][j];
-		}
-		
-		std::cout << std::endl;
-	}	
-
-////////////////////////////////////////////////////////////////////////////////////// Gameplay
+	////////////////////////////////////////////////////////////////////////////////////// Gameplay
 
 
 	// Explicacion Gameplay:
@@ -191,23 +170,56 @@ int main() {
 
 
 	std::cout << "¡Que comience el juego!" << std::endl;
-
+	std::cout << std::endl;
 	
 	int contador_1 = 0; // estas variables cuentan las 'O' que han colocado cada jugador en el tablero. El primero que ponga 18 gana.
 	int contador_2 = 0;
 
 	while (contador_1 != 18 && contador_2 != 18) {
 
-	
-		std::cout << "Turno del jugador 1" << std::endl;
+		
+		std::cout << "Tablero Jugador 1" << std::endl;
 
-		for (int i = 0; i < 10; i++) {						// printeo del Tablero 2 | i --> recorre las filas, j --> recorre las columnas
-			for (int j = 0; j < 10; j++) {
-				std::cout << " " << tablero_jugador_2[i][j]; // printeamos un espacio antes de cada '~'	
+		for (int i = 0; i < max_filas; i++) {	// printeamos el tablero 1 con los barcos colocados
+			for (int j = 0; j < max_columnas; j++) {
+				std::cout << " " << tablero_jugador_1[i][j];
 			}
+			
 			std::cout << std::endl;
 		}
 
+		std::cout << std::endl;
+
+		std::cout << "Tablero Jugador 2" << std::endl;
+
+		for (int i = 0; i < max_filas; i++) { // printeamos el tablero 2 con los barcos asignados
+			for (int j = 0; j < max_columnas; j++) {
+				std::cout << " " << tablero_jugador_2[i][j];
+			}
+			
+			std::cout << std::endl;
+		}	
+
+		std::cout << std::endl;
+
+		/////////////////////////////////////////////////////////////////// Turno jugador 1
+
+		std::cout << "Turno del jugador 1:" << std::endl;
+		std::cout << std::endl;
+		std::cout << "Tablero Jugador 2" << std::endl;
+
+		for (int i = 0; i < max_filas; i++) { 		// printeamos el Tablero 1 ocultando los barcos
+			for (int j = 0; j < max_columnas; j++) {
+				if (tablero_jugador_2[i][j] == '3' || tablero_jugador_2[i][j] == '4' || tablero_jugador_2[i][j] == '5' || tablero_jugador_2[i][j] == '6') {
+					std::cout << " ~"; // ocultamos el barco
+				}
+				else {
+					std::cout << " " << tablero_jugador_2[i][j];
+				}
+			
+			}
+			std::cout << std::endl;
+		}
 
 		std::cout << std::endl;
 		
@@ -218,13 +230,19 @@ int main() {
 		
 		std::cout << "Fila: ";
 		std::cin >> fila_ataque;
+		fila_ataque--;
 
 		std::cout << " Columna: ";
 		std::cin >> columna_ataque;
+		columna_ataque--;
 
 		/////////////////////////// Asignacion X / O
 	
-		if (tablero_jugador_2[fila_ataque][columna_ataque] == '3' || tablero_jugador_2[fila_ataque][columna_ataque] == '4' || tablero_jugador_2[fila_ataque][columna_ataque] == '5' || tablero_jugador_2[fila_ataque][columna_ataque] == '6') {
+		if ((fila_ataque < 0 || fila_ataque > max_filas) || (columna_ataque < 0 || columna_ataque > max_columnas)) {
+			std::cout << "El numero esta fuera de los limites (te quedas sin turno por curioso)" << std::endl;
+		}
+
+		else if (tablero_jugador_2[fila_ataque][columna_ataque] == '3' || tablero_jugador_2[fila_ataque][columna_ataque] == '4' || tablero_jugador_2[fila_ataque][columna_ataque] == '5' || tablero_jugador_2[fila_ataque][columna_ataque] == '6') {
 
 			tablero_jugador_2[fila_ataque][columna_ataque] = 'O';
 			contador_1++;
@@ -234,12 +252,14 @@ int main() {
 			tablero_jugador_2[fila_ataque][columna_ataque] = 'X';
 		}
 		
-		/////////////////////////////////////////////////////////////////////// Actualizacion_1 Tableros
+		/////////////////////////////////////////////////////////////////////// Turno jugador 2
 
+		std::cout << "Turno del jugador 2:" << std::endl;
+		std::cout << std::endl;
 		std::cout << "Tablero Jugador 1" << std::endl;
 
-		for (int i = 0; i < 10; i++) { 		// printeamos el Tablero 1 ocultando los barcos
-			for (int j = 0; j < 10; j++) {
+		for (int i = 0; i < max_filas; i++) { 		// printeamos el Tablero 1 ocultando los barcos
+			for (int j = 0; j < max_columnas; j++) {
 				if (tablero_jugador_1[i][j] == '3' || tablero_jugador_1[i][j] == '4' || tablero_jugador_1[i][j] == '5' || tablero_jugador_1[i][j] == '6') {
 					std::cout << " ~"; // ocultamos el barco
 				}
@@ -250,29 +270,24 @@ int main() {
 			}
 			std::cout << std::endl;
 		}
-
-		std::cout << "Tablero Jugador 2" << std::endl;
-
-		for (int i = 0; i < 10; i++) {						// printeo del Tablero 2 | i --> recorre las filas, j --> recorre las columnas
-			for (int j = 0; j < 10; j++) {
-				std::cout << " " << tablero_jugador_2[i][j]; // printeamos un espacio antes de cada '~'	
-			}
-			std::cout << std::endl;
-		}
-
-		std::cout << "Turno del jugador 2" << std::endl;
 		
 		std::cout << "Selecciona la casilla de ataque: Fila (1-10), Columna (1-10)" << std::endl;
 
 		std::cout << "Fila: ";
 		std::cin >> fila_ataque;
+		fila_ataque--;
 
 		std::cout << " Columna: ";
 		std::cin >> columna_ataque;
+		columna_ataque--;
 
 		/////////////////////////// Asignacion X / O
 	
-		if (tablero_jugador_1[fila_ataque][columna_ataque] == '3' || tablero_jugador_1[fila_ataque][columna_ataque] == '4' || tablero_jugador_1[fila_ataque][columna_ataque] == '5' || tablero_jugador_1[fila_ataque][columna_ataque] == '6') {
+		if ((fila_ataque < 0 || fila_ataque > max_filas) || (columna_ataque < 0 || columna_ataque > max_columnas)) {
+			std::cout << "El numero esta fuera de los limites (te quedas sin turno por curioso)" << std::endl;
+		}
+
+		else if (tablero_jugador_1[fila_ataque][columna_ataque] == '3' || tablero_jugador_1[fila_ataque][columna_ataque] == '4' || tablero_jugador_1[fila_ataque][columna_ataque] == '5' || tablero_jugador_1[fila_ataque][columna_ataque] == '6') {
 
 			tablero_jugador_1[fila_ataque][columna_ataque] = 'O';
 			contador_2++;
@@ -281,12 +296,49 @@ int main() {
 		else {
 			tablero_jugador_1[fila_ataque][columna_ataque] = 'X';
 		}
-
-
-
 	}
 	
+	////////////////////////////////////////////////// Condicion de victoria
+
+	if (contador_1 == 18) {
+		std::cout << "¡Victoria! El jugador 1 ha ganado" << std::endl;
+	}
+
+	else {
+		std::cout << "¡Victoria! El jugador 2 ha ganado" << std::endl;
+	}
+
+	std::cout << std::endl;
 	
+	/////////////////////////////////////////// Estado de los tableros
+
+	std::cout << "Estado de los tableros:" << std::endl;
+	std::cout << std::endl;
+
+	std::cout << "Tablero Jugador 1" << std::endl;
+
+	for (int i = 0; i < max_filas; i++) {						// printeo final Tablero 1 | i --> recorre las filas, j --> recorre las columnas
+		for (int j = 0; j < max_columnas; j++) {
+			std::cout << " " << tablero_jugador_1[i][j]; // printeamos un espacio antes de cada '~'
+		}
+		
+		std::cout << std::endl;
+	}
+
+	std::cout << std::endl;
+
+	std::cout << "Tablero Jugador 2" << std::endl;
+
+	for (int i = 0; i < max_filas; i++) {						// printeo final Tablero 2 | i --> recorre las filas, j --> recorre las columnas
+		for (int j = 0; j < max_columnas; j++) {
+			std::cout << " " << tablero_jugador_2[i][j]; // printeamos un espacio antes de cada '~'
+		}
+		
+		std::cout << std::endl;
+	}
+
+
+
 	return 0;
 
 }
